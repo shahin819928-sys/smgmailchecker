@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM Gmail Checker - Free Gmail Verification Tool</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center space-x-3">
+                    <img src="logo.webp" alt="SM Gmail Checker" class="w-10 h-10">
+                    <h1 class="text-2xl font-bold text-gray-800">SM Gmail Checker</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Input Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 card-hover">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Gmail Checker</h2>
+                <p class="text-gray-600">Verify Gmail accounts instantly with our free tool</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Enter Gmail addresses (one per line):
+                    </label>
+                    <textarea 
+                        id="emailInput" 
+                        class="w-full h-40 p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 resize-none font-mono text-sm"
+                        placeholder="example@gmail.com&#10;test@gmail.com&#10;user@gmail.com"
+                    ></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg">
+                            <span class="text-sm font-medium">Emails: </span>
+                            <span id="emailCount" class="font-bold">0</span>
+                        </div>
+                        <button id="clearBtn" class="bg-red-100 text-red-700 px-4 py-2 rounded-lg hover:bg-red-200 transition-colors">
+                            <i class="fas fa-trash mr-2"></i>Clear
+                        </button>
+                    </div>
+                    
+                    <button id="checkBtn" class="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-3 rounded-xl font-bold hover:from-green-600 hover:to-green-700 transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-play mr-2"></i>START CHECKING
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progressSection" class="mt-6 hidden">
+                <div class="flex justify-between text-sm font-medium mb-2">
+                    <span id="progressText">Processing...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Live Emails -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-green-700">
+                        <i class="fas fa-check-circle mr-2"></i>Live Emails
+                    </h3>
+                    <span id="liveCount" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold">0</span>
+                </div>
+                <textarea 
+                    id="liveResults" 
+                    class="w-full h-64 p-4 bg-green-50 border-2 border-green-200 rounded-lg font-mono text-sm resize-none"
+                    placeholder="Valid emails will appear here..."
+                    readonly
+                ></textarea>
+                <div class="flex space-x-2 mt-4">
+                    <button id="copyLive" class="flex-1 bg-green-100 text-green-700 py-2 rounded-lg hover:bg-green-200 transition-colors">
+                        <i class="fas fa-copy mr-2"></i>Copy
+                    </button>
+                    <button id="downloadLive" class="flex-1 bg-blue-100 text-blue-700 py-2 rounded-lg hover:bg-blue-200 transition-colors">
+                        <i class="fas fa-download mr-2"></i>Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Die Emails -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-red-700">
+                        <i class="fas fa-times-circle mr-2"></i>Invalid Emails
+                    </h3>
+                    <span id="dieCount" class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-bold">0</span>
+                </div>
+                <textarea 
+                    id="dieResults" 
+                    class="w-full h-64 p-4 bg-red-50 border-2 border-red-200 rounded-lg font-mono text-sm resize-none"
+                    placeholder="Invalid emails will appear here..."
+                    readonly
+                ></textarea>
+                <div class="flex space-x-2 mt-4">
+                    <button id="copyDie" class="flex-1 bg-red-100 text-red-700 py-2 rounded-lg hover:bg-red-200 transition-colors">
+                        <i class="fas fa-copy mr-2"></i>Copy
+                    </button>
+                    <button id="downloadDie" class="flex-1 bg-blue-100 text-blue-700 py-2 rounded-lg hover:bg-blue-200 transition-colors">
+                        <i class="fas fa-download mr-2"></i>Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2025 SM Gmail Checker. All rights reserved.</p>
+            <p class="text-gray-400 mt-2">Professional email verification tool</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
